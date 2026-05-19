@@ -19,13 +19,21 @@ export const projectApi = {
 
   // Create new project
   create: async (data: any) => {
-    const response = await api.post('/api/projects', data);
+    const config =
+      data instanceof FormData
+        ? { headers: { 'Content-Type': 'multipart/form-data' } }
+        : undefined;
+    const response = await api.post('/api/projects', data, config);
     return response.data;
   },
 
   // Update project
   update: async (id: string | number, data: any) => {
-    const response = await api.put(`/api/projects/${id}`, data);
+    const config =
+      data instanceof FormData
+        ? { headers: { 'Content-Type': 'multipart/form-data' } }
+        : undefined;
+    const response = await api.put(`/api/projects/${id}`, data, config);
     return response.data;
   },
 
